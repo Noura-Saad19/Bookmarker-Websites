@@ -14,7 +14,7 @@ else {
 function addSite() {
 
     if (validationInput()) {
-        if (!checkSiteName(siteNameInput.value) && !checkSiteURL(siteURLInput.value)) {
+        if (!checkSiteName(siteNameInput.value) || !checkSiteURL(siteURLInput.value)) {
             showNameError("Name and URL already exist");
         }
         else {
@@ -58,21 +58,23 @@ function displaySites() {
 
 function validationInput() {
 
+    var isValid = true;
+
     if (siteNameInput.value == "" || siteNameInput.value == null) {
         showNameError("Name is required");
-
+        isValid = false;
     }
     if (siteURLInput.value == "" || siteURLInput.value == null) {
         showURLError("URL is required");
-    }
-    else {
-        return true;
+        isValid = false;
     }
 
+    return isValid;
 }
 
 function deleteSite(index) {
     siteContainer.splice(index, 1);
+    localStorage.setItem("siteList", JSON.stringify(siteContainer));
     displaySites();
 }
 
