@@ -3,8 +3,9 @@
     font-size: 30px;
 }
 .content{
-   
     background-color: rgb(223, 223, 223);
+    border-radius: .25rem;
+    margin: 1.5rem auto;
 }
 .content p{
     padding-top: 10px;
@@ -21,5 +22,68 @@
 
 }
 
-.alert-error{
-    background-color: rgb(255, 178, 178);}
+/* Responsive layout: the form and the list stay inside the viewport on every screen. */
+.page-narrow{
+    width: 100%;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contents{
+    padding: 1.25rem 1rem;
+}
+
+/* One bookmark per row: the name on one line, the two actions grouped next to it. */
+#displayBody > .display{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: .25rem;
+}
+#displayBody > .display + .display{
+    margin-top: .75rem;
+}
+.bookmark-name{
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.bookmark-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+/* Inline error line: hidden until main.js sets display to block. */
+p.error{
+    display: none;
+    margin: 0 0 1rem;
+    padding: .6rem .75rem;
+    border-radius: .25rem;
+    background-color: rgb(255, 178, 178);
+    color: #7a1c1c;
+    font-weight: 600;
+}
+
+/* Form controls: full width, and 16px so iOS does not zoom in on focus. */
+input[type="text"]{
+    width: 100%;
+    font-size: 16px;
+    padding: .5rem .75rem;
+    border: 1px solid #adb5bd;
+    border-radius: .25rem;
+}
+
+@media (min-width: 576px){
+    .content{
+        margin: 2rem auto;
+    }
+    .contents{
+        padding: 2rem;
+    }
+}
