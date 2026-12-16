@@ -10,6 +10,8 @@ A bookmark manager that runs entirely in the browser. You type a name and a URL,
 - `#siteName` and `#siteURL` are the two fields, each with an error line under it.
 - An empty field shows "Name is required" or "URL is required".
 - A name or a URL already in the list is refused with "Name and URL already exist".
+- A URL without a protocol is saved as `https://…`, and anything that is not http or https is refused with "Please enter a valid URL, for example https://example.com".
+- Bookmark names are escaped before they are drawn, so a name that contains HTML shows as text instead of running.
 - Each saved row has a Visit button that opens the site in a new tab, and a Delete button that removes the row.
 - The list is read back from `localStorage` under the key `siteList` when the page loads.
 
